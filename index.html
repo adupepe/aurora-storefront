@@ -1,72 +1,106 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="pl" class="scroll-smooth">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Aurora — Audio & Biuro</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-<style>body{font-family:Inter,system-ui,sans-serif}</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aurora — Audio & Workspace</title>
+  <meta name="description" content="Aurora — premium audio, klawiatury mechaniczne i akcesoria biurkowe.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <style>body{font-family:Inter,system-ui,sans-serif}</style>
 </head>
-<body class="bg-zinc-50 text-zinc-900">
-<div class="bg-zinc-900 text-white text-center text-xs py-2">Darmowa dostawa od 199 zł · Kod START10 = −10%</div>
-<header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b">
-  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-    <a href="#" class="text-2xl font-bold tracking-tight">Aurora<span class="text-violet-600">.</span></a>
-    <nav class="hidden md:flex gap-6 text-sm text-zinc-600">
-      <a href="#produkty" class="hover:text-zinc-900">Produkty</a>
-      <a href="#opinie" class="hover:text-zinc-900">Opinie</a>
-    </nav>
-    <button class="border rounded-full px-4 py-2 text-sm">Koszyk (0)</button>
-  </div>
-</header>
+<body class="bg-zinc-50 text-zinc-900 antialiased" x-data="{ cart: 0, added: false }">
+  <div class="bg-zinc-900 text-white text-center text-xs py-2.5 tracking-wide">Darmowa dostawa od 199 zł · Kod START10 = −10%</div>
+  
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-zinc-200">
+    <div class="max-w-7xl mx-auto px-6 h-18 flex items-center justify-between">
+      <a href="#" class="text-2xl font-semibold tracking-tight">Aurora<span class="text-violet-600">.</span></a>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-zinc-600">
+        <a href="#products" class="hover:text-zinc-900 transition">Produkty</a>
+        <a href="#about" class="hover:text-zinc-900 transition">O nas</a>
+      </nav>
+      <button class="relative border border-zinc-300 rounded-full px-5 py-2 text-sm hover:bg-zinc-50 transition">
+        Koszyk <span class="ml-1 font-medium" x-text="cart"></span>
+      </button>
+    </div>
+  </header>
 
-<section class="max-w-6xl mx-auto px-6 py-16">
-  <div class="bg-gradient-to-br from-zinc-900 to-violet-950 text-white rounded-3xl p-12 grid md:grid-cols-2 gap-10 items-center">
-    <div>
-      <p class="text-xs tracking-widest text-violet-300 uppercase mb-4">Kolekcja 2026</p>
-      <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-4">Sprzęt, który wygląda tak dobrze, jak działa.</h1>
-      <p class="text-zinc-300 mb-8">Słuchawki ANC, klawiatury mechaniczne i akcesoria biurkowe.</p>
-      <a href="#produkty" class="inline-block bg-white text-zinc-900 px-6 py-3 rounded-full font-medium">Przeglądaj</a>
+  <!-- Hero -->
+  <section class="max-w-7xl mx-auto px-6 py-16 md:py-24">
+    <div class="bg-gradient-to-br from-zinc-900 via-zinc-900 to-violet-950 text-white rounded-3xl overflow-hidden grid lg:grid-cols-2">
+      <div class="p-10 md:p-16 flex flex-col justify-center">
+        <p class="text-xs tracking-[0.25em] uppercase text-violet-300 mb-4">Kolekcja 2026</p>
+        <h1 class="text-4xl md:text-6xl font-semibold leading-tight mb-6">Sprzęt, który wygląda tak dobrze, jak działa.</h1>
+        <p class="text-zinc-300 text-lg mb-10 max-w-md">Słuchawki ANC, klawiatury mechaniczne i akcesoria, które podnoszą jakość pracy i odpoczynku.</p>
+        <a href="#products" class="inline-flex items-center gap-2 bg-white text-zinc-900 px-7 py-3.5 rounded-full font-medium hover:bg-zinc-100 transition w-fit">Przeglądaj produkty</a>
+      </div>
+      <div class="relative min-h-[400px]">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=80" class="absolute inset-0 w-full h-full object-cover" alt="">
+      </div>
     </div>
-    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" class="rounded-2xl" alt="" />
-  </div>
-</section>
+  </section>
 
-<section id="produkty" class="max-w-6xl mx-auto px-6 py-12">
-  <h2 class="text-3xl font-bold mb-8">Bestsellery</h2>
-  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-    <div class="bg-white border rounded-2xl overflow-hidden hover:shadow-lg transition">
-      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80" class="aspect-square object-cover" alt="" />
-      <div class="p-4">
-        <h3 class="font-medium">Pulse X ANC</h3>
-        <p class="text-violet-600 font-semibold mt-1">499 zł</p>
+  <!-- Products -->
+  <section id="products" class="max-w-7xl mx-auto px-6 py-16">
+    <div class="flex items-end justify-between mb-12">
+      <div>
+        <h2 class="text-4xl font-semibold">Bestsellery</h2>
+        <p class="text-zinc-500 mt-2">Wybrane przez naszych klientów</p>
       </div>
     </div>
-    <div class="bg-white border rounded-2xl overflow-hidden hover:shadow-lg transition">
-      <img src="https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?auto=format&fit=crop&w=400&q=80" class="aspect-square object-cover" alt="" />
-      <div class="p-4">
-        <h3 class="font-medium">Keyline 75%</h3>
-        <p class="text-violet-600 font-semibold mt-1">349 zł</p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="group bg-white rounded-2xl overflow-hidden border border-zinc-200 hover:shadow-xl transition">
+        <div class="aspect-square overflow-hidden bg-zinc-100">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="">
+        </div>
+        <div class="p-5">
+          <h3 class="font-medium">Pulse X ANC</h3>
+          <p class="text-violet-600 font-semibold mt-1">499 zł</p>
+          <button @click="cart++; added=true" class="mt-4 w-full border border-zinc-300 py-2.5 rounded-xl text-sm hover:bg-zinc-50 transition">Dodaj do koszyka</button>
+        </div>
+      </div>
+      <div class="group bg-white rounded-2xl overflow-hidden border border-zinc-200 hover:shadow-xl transition">
+        <div class="aspect-square overflow-hidden bg-zinc-100">
+          <img src="https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="">
+        </div>
+        <div class="p-5">
+          <h3 class="font-medium">Keyline 75%</h3>
+          <p class="text-violet-600 font-semibold mt-1">349 zł</p>
+          <button @click="cart++; added=true" class="mt-4 w-full border border-zinc-300 py-2.5 rounded-xl text-sm hover:bg-zinc-50 transition">Dodaj do koszyka</button>
+        </div>
+      </div>
+      <div class="group bg-white rounded-2xl overflow-hidden border border-zinc-200 hover:shadow-xl transition">
+        <div class="aspect-square overflow-hidden bg-zinc-100">
+          <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="">
+        </div>
+        <div class="p-5">
+          <h3 class="font-medium">Lume Brass</h3>
+          <p class="text-violet-600 font-semibold mt-1">219 zł</p>
+          <button @click="cart++; added=true" class="mt-4 w-full border border-zinc-300 py-2.5 rounded-xl text-sm hover:bg-zinc-50 transition">Dodaj do koszyka</button>
+        </div>
+      </div>
+      <div class="group bg-white rounded-2xl overflow-hidden border border-zinc-200 hover:shadow-xl transition">
+        <div class="aspect-square overflow-hidden bg-zinc-100">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="">
+        </div>
+        <div class="p-5">
+          <h3 class="font-medium">Orbit S</h3>
+          <p class="text-violet-600 font-semibold mt-1">279 zł</p>
+          <button @click="cart++; added=true" class="mt-4 w-full border border-zinc-300 py-2.5 rounded-xl text-sm hover:bg-zinc-50 transition">Dodaj do koszyka</button>
+        </div>
       </div>
     </div>
-    <div class="bg-white border rounded-2xl overflow-hidden hover:shadow-lg transition">
-      <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=400&q=80" class="aspect-square object-cover" alt="" />
-      <div class="p-4">
-        <h3 class="font-medium">Lume Brass</h3>
-        <p class="text-violet-600 font-semibold mt-1">219 zł</p>
-      </div>
-    </div>
-    <div class="bg-white border rounded-2xl overflow-hidden hover:shadow-lg transition">
-      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80" class="aspect-square object-cover" alt="" />
-      <div class="p-4">
-        <h3 class="font-medium">Orbit S</h3>
-        <p class="text-violet-600 font-semibold mt-1">279 zł</p>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<footer class="border-t text-center text-zinc-500 text-sm py-10">© 2026 Aurora · Portfolio</footer>
+  <!-- About -->
+  <section id="about" class="max-w-7xl mx-auto px-6 py-24 text-center">
+    <h2 class="text-4xl font-semibold mb-6">Zaprojektowane z myślą o codziennym użytkowaniu</h2>
+    <p class="text-xl text-zinc-600 max-w-2xl mx-auto">Każdy produkt Aurora łączy wysoką jakość dźwięku i wykonania z minimalistycznym designem, który pasuje do każdego biurka.</p>
+  </section>
+
+  <footer class="border-t border-zinc-200 py-12 text-center text-sm text-zinc-500">
+    © 2026 Aurora · Portfolio Adriana Pietrygi
+  </footer>
 </body>
 </html>
